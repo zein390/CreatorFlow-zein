@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreatorFlow — Creator workspace</title>
+<style>
+:root{
+ --bg:#f5f5f2;--paper:#fff;--ink:#171816;--muted:#777a74;--line:#e7e8e3;
+ --soft:#f0f1ed;--dark:#20221f;--radius:14px;--shadow:0 12px 35px rgba(20,22,18,.045);
+}
+body.dark{
+ --bg:#171816;--paper:#20221f;--ink:#f0f1ec;--muted:#a0a39b;--line:#343731;
+ --soft:#2a2d28;--dark:#e9eae5;--shadow:0 12px 35px rgba(0,0,0,.18);
+}
+body.dark .sidebar{background:#1c1e1b}
+body.dark .topbar{background:rgba(28,30,27,.88)}
+body.dark .brandmark{background:#e9eae5;color:#20221f}
+body.dark .nav button{color:#b4b7af}
+body.dark .nav button.active{background:#343731;color:#f0f1ec}
+body.dark .nav button:hover{background:#2a2d28;color:#fff}
+body.dark .stat,body.dark .quick,body.dark input,body.dark textarea,body.dark select,body.dark .day{background:#252722;color:var(--ink);border-color:var(--line)}
+body.dark .btn{background:#292c27;color:var(--ink);border-color:#41443d}
+body.dark .btn.primary{background:#e9eae5;color:#20221f;border-color:#e9eae5}
+body.dark .btn.primary:hover{background:#fff}
+body.dark .quick:hover{background:#2b2e29;border-color:#555950}
+body.dark .quickicon,body.dark .pill,body.dark .tag{background:#343731;color:#d4d6cf;border-color:#41443d}
+body.dark .avatar{background:#41443d;color:#fff}
+body.dark .empty{border-color:#41443d}
+body.dark input::placeholder,body.dark textarea::placeholder{color:#777b72}
+body.dark .status{background:#91ad8e}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:244px 1fr}
+.sidebar{background:#fbfbf9;border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 10px;font-weight:750;letter-spacing:-.7px;font-size:18px}
+.brandmark{width:27px;height:27px;background:var(--dark);color:white;display:grid;place-items:center;border-radius:7px;font-size:13px;font-weight:700}
+.workspace{padding:10px 10px 0;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:650}
+.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#62655f;text-align:left;padding:11px 12px;border-radius:9px;display:flex;align-items:center;gap:12px;font-weight:550}
+.nav button:hover{background:var(--soft);color:var(--ink)}.nav button.active{background:#eceee9;color:var(--ink);font-weight:680}
+.nav .ico{width:17px;text-align:center;color:#777a74;font-size:15px}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 9px 0;color:var(--muted);font-size:12px}
+.profile{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--ink);font-weight:600}
+.avatar{width:30px;height:30px;border-radius:50%;background:#dedfd9;display:grid;place-items:center;font-size:11px}
+main{min-width:0}.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;background:rgba(255,255,255,.55)}
+.crumb{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:15px;color:var(--muted);font-size:12px}
+.status{width:7px;height:7px;border-radius:50%;background:#6e8b6d;display:inline-block;margin-right:6px}
+.content{max-width:1180px;padding:42px 42px 70px;margin:0 auto}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:30px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:700;margin-bottom:9px}
+h1{font-size:32px;line-height:1.12;letter-spacing:-1.4px;margin:0 0 9px;font-weight:690}
+.sub{color:var(--muted);font-size:14px;max-width:600px}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 15px;border-radius:8px;font-weight:620;font-size:13px;transition:.15s}
+.btn:hover{border-color:#b9bcb4;background:#fafaf8}.btn.primary{background:var(--dark);border-color:var(--dark);color:#fff}.btn.primary:hover{background:#383b36}
+.btn.small{padding:7px 10px;font-size:12px}.btn.ghost{background:transparent}
+.grid{display:grid;grid-template-columns:1.3fr .8fr;gap:18px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel-head{padding:19px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.panel-title{font-size:14px;font-weight:680;letter-spacing:-.2px}.panel-body{padding:21px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px 18px}
+.statlabel{color:var(--muted);font-size:12px}.statnum{font-size:25px;letter-spacing:-1px;font-weight:680;margin:7px 0 2px}.statnote{font-size:11px;color:#858880}
+.quickgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick{border:1px solid var(--line);border-radius:11px;padding:15px;text-align:left;background:#fff;min-height:104px}
+.quick:hover{background:#fafaf8;border-color:#c8cac3}.quickicon{width:29px;height:29px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;margin-bottom:11px;font-size:14px}
+.quick strong{display:block;font-size:13px;margin-bottom:3px}.quick span{color:var(--muted);font-size:11px}
+.activity{display:grid;gap:0}.activityrow{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.activityrow:last-child{border:0}.activityrow strong{font-size:12px;font-weight:620}.activityrow small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.pill{font-size:10px;color:#666a63;background:#f0f1ed;border-radius:20px;padding:4px 8px;white-space:nowrap;height:max-content}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:650;color:#4f524c}
+input,textarea,select{width:100%;border:1px solid #dedfd9;background:#fff;border-radius:8px;padding:11px 12px;color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:#858981;box-shadow:0 0 0 3px rgba(40,42,37,.06)}
+textarea{min-height:100px;resize:vertical}select{appearance:auto}
+.hint{font-size:11px;color:var(--muted)}.formactions{display:flex;align-items:center;gap:10px;margin-top:18px}
+.output{margin-top:20px}.outputhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.outputbody{white-space:pre-wrap;font-size:13px;line-height:1.75;color:#343730}
+.empty{padding:28px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed #d9dbd4;border-radius:10px}
+.plan{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:9px;overflow-x:auto;padding-bottom:5px}
+.day{border:1px solid var(--line);border-radius:10px;background:#fff;min-height:180px;padding:12px}
+.dayname{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.daytopic{font-size:12px;font-weight:650;margin-top:15px;line-height:1.4}
+.daytype{font-size:10px;color:var(--muted);margin-top:8px}
+.tag{display:inline-block;margin-top:11px;font-size:10px;padding:4px 6px;background:#f0f1ed;border-radius:5px;color:#62655e}
+.listitem{padding:15px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}
+.listitem:last-child{border:0}.listtitle{font-weight:620;font-size:13px}.listmeta{font-size:11px;color:var(--muted);margin-top:4px}
+.toast{position:fixed;bottom:22px;right:22px;background:#20221f;color:#fff;padding:11px 15px;border-radius:8px;font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+.hidden{display:none!important}
+@media(max-width:900px){.app{grid-template-columns:72px 1fr}.sidebar{padding:22px 10px}.brand{padding:0;justify-content:center}.brandtext,.workspace,.nav .navtext,.side-bottom .sidecopy,.profile span{display:none}.nav button{justify-content:center;padding:12px 8px}.profile{justify-content:center}.grid{grid-template-columns:1fr}.topbar{padding:0 22px}.content{padding:30px 22px}}
+@media(max-width:620px){.app{display:block}.sidebar{height:auto;position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;flex-direction:row;align-items:center;justify-content:space-between}.brand{justify-content:flex-start}.brandtext{display:block}.nav{display:flex;gap:2px}.nav button{padding:9px}.nav .navtext{display:none}.nav button .ico{font-size:16px}.side-bottom{display:none}.topbar{height:48px;padding:0 18px}.content{padding:25px 16px 50px}.pagehead{display:block}.pagehead>.btn{margin-top:16px}.statgrid{grid-template-columns:1fr 1fr}.stat:last-child{display:none}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}h1{font-size:28px}.quickgrid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brandmark">C</div><span class="brandtext">creatorflow</span></div>
+ <div>
+  <div class="workspace">Workspace</div>
+  <nav class="nav">
+   <button class="active" data-page="home"><span class="ico">⌂</span><span class="navtext">Overview</span></button>
+   <button data-page="create"><span class="ico">＋</span><span class="navtext">Create content</span></button>
+   <button data-page="planner"><span class="ico">▦</span><span class="navtext">Content planner</span></button>
+   <button data-page="library"><span class="ico">▤</span><span class="navtext">Library</span></button>
+   <button data-page="profile"><span class="ico">◎</span><span class="navtext">Brand voice</span></button>
+  </nav>
+ </div>
+ <div class="side-bottom"><div class="sidecopy">PERSONAL WORKSPACE</div><div class="profile"><div class="avatar">CF</div><span>Creator workspace</span></div></div>
+</aside>
+<main>
+ <header class="topbar"><div class="crumb">Workspace <span style="padding:0 7px;color:#c0c2bb">/</span> <b id="crumb">Overview</b></div><div class="topright"><span><i class="status"></i><span data-i18n="workspaceReady">Workspace ready</span></span><button class="btn small" id="langToggle" aria-label="Switch language">RU</button><button class="btn small" id="themeToggle" aria-label="Switch theme">☾ <span data-i18n="darkMode">Dark</span></button><span data-i18n="freePlan">Free plan</span></div></header>
+ <div class="content">
+  <section id="page-home" class="page">
+   <div class="pagehead"><div><div class="eyebrow">YOUR CONTENT WORKSPACE</div><h1>Make good content.<br>Keep your own voice.</h1><div class="sub">A focused workspace for turning rough ideas into content worth publishing.</div></div><button class="btn primary" onclick="showPage('create')">＋ Create something</button></div>
+   <div class="statgrid">
+    <div class="stat"><div class="statlabel">Pieces created</div><div class="statnum" id="stat-created">0</div><div class="statnote">Saved in your workspace</div></div>
+    <div class="stat"><div class="statlabel">This week</div><div class="statnum" id="stat-week">0</div><div class="statnote">New drafts created</div></div>
+    <div class="stat"><div class="statlabel">Brand profile</div><div class="statnum" id="stat-profile">—</div><div class="statnote">Personalization status</div></div>
+   </div>
+   <div class="grid">
+    <div class="panel"><div class="panel-head"><div class="panel-title">Start with a format</div><span class="pill">QUICK CREATE</span></div><div class="panel-body"><div class="quickgrid">
+     <button class="quick" onclick="preset('Short-form video script')"><div class="quickicon">▹</div><strong>Video script</strong><span>Reels, TikTok and Shorts</span></button>
+     <button class="quick" onclick="preset('Social caption')"><div class="quickicon">¶</div><strong>Social caption</strong><span>A post that sounds like you</span></button>
+     <button class="quick" onclick="preset('Hooks and angles')"><div class="quickicon">↗</div><strong>Hooks and angles</strong><span>Strong ways into an idea</span></button>
+     <button class="quick" onclick="preset('7-day content plan')"><div class="quickicon">▦</div><strong>Weekly plan</strong><span>A useful rhythm for the week</span></button>
+    </div></div></div>
+    <div class="panel"><div class="panel-head"><div class="panel-title">Recent work</div><button class="btn small ghost" onclick="showPage('library')">View library →</button></div><div class="panel-body"><div id="recent" class="activity"><div class="empty">Your saved drafts will appear here.</div></div></div></div>
+   </div>
+  </section>
+  <section id="page-create" class="page hidden">
+   <div class="pagehead"><div><div class="eyebrow">CONTENT STUDIO</div><h1>Start with an idea.</h1><div class="sub">Give the idea some context. The more specific the brief, the more useful the draft.</div></div></div>
+   <div class="panel"><div class="panel-head"><div class="panel-title">New content brief</div><span class="pill">DRAFT</span></div><div class="panel-body">
+    <div class="formgrid">
+     <div class="field full"><label for="topic">What do you want to talk about?</label><textarea id="topic" placeholder="e.g. Three things I wish I knew before starting freelance photography..."></textarea></div>
+     <div class="field"><label for="format">Format</label><select id="format"><option>Short-form video script</option><option>Social caption</option><option>Hooks and angles</option><option>7-day content plan</option><option>YouTube video outline</option></select></div>
+     <div class="field"><label for="platform">Platform</label><select id="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option><option>Instagram carousel</option><option>LinkedIn</option></select></div>
+     <div class="field"><label for="audience">Who is it for?</label><input id="audience" placeholder="e.g. beginner creators, 18–30"></div>
+     <div class="field"><label for="tone">Tone of voice</label><select id="tone"><option>Natural and conversational</option><option>Direct and practical</option><option>Warm and personal</option><option>Witty and playful</option><option>Expert and thoughtful</option></select></div>
+     <div class="field full"><label for="notes">Extra context <span style="font-weight:400;color:#858880">(optional)</span></label><input id="notes" placeholder="Your point of view, personal experience, call to action..."></div>
+    </div>
+    <div class="formactions"><button class="btn primary" id="generate">Generate draft <span style="padding-left:8px">→</span></button><span class="hint">Template-based generation</span></div>
+   </div></div>
+   <div id="output" class="panel output hidden"><div class="panel-head"><div class="panel-title">Your draft</div><div style="display:flex;gap:7px"><button class="btn small" id="copy">Copy</button><button class="btn small primary" id="save">Save draft</button></div></div><div class="panel-body"><div class="outputbody" id="outputtext"></div></div></div>
+  </section>
+  <section id="page-planner" class="page hidden">
+   <div class="pagehead"><div><div class="eyebrow">PUBLISH WITH INTENTION</div><h1>A week with a point of view.</h1><div class="sub">A simple rhythm to help you show up consistently without posting for the sake of it.</div></div><button class="btn primary" onclick="makePlan()">Build a new week</button></div>
+   <div class="panel"><div class="panel-head"><div class="panel-title">Your weekly outline</div><span class="pill">7 DAYS</span></div><div class="panel-body"><div class="plan" id="plan"></div></div></div>
+  </section>
+  <section id="page-library" class="page hidden">
+   <div class="pagehead"><div><div class="eyebrow">YOUR WORK</div><h1>Draft library.</h1><div class="sub">A home for ideas worth keeping.</div></div><button class="btn primary" onclick="showPage('create')">＋ New draft</button></div>
+   <div class="panel"><div class="panel-head"><div class="panel-title">Saved drafts</div><span class="pill" id="library-count">0 ITEMS</span></div><div class="panel-body" id="library"><div class="empty">Nothing here yet. Create your first draft.</div></div></div>
+  </section>
+  <section id="page-profile" class="page hidden">
+   <div class="pagehead"><div><div class="eyebrow">MAKE IT SOUND LIKE YOU</div><h1>Your brand voice.</h1><div class="sub">A few details help shape drafts around your perspective, audience and style.</div></div></div>
+   <div class="panel"><div class="panel-head"><div class="panel-title">Creator profile</div><span class="pill">PERSONALIZATION</span></div><div class="panel-body"><div class="formgrid">
+    <div class="field"><label for="creatorname">Creator / brand name</label><input id="creatorname" placeholder="Your name or handle"></div>
+    <div class="field"><label for="niche">Your niche</label><input id="niche" placeholder="e.g. fitness, design, personal finance"></div>
+    <div class="field"><label for="bio">What do you help people with?</label><input id="bio" placeholder="The value you bring to your audience"></div>
+    <div class="field"><label for="voice">How should your content sound?</label><select id="voice"><option>Natural and conversational</option><option>Direct and practical</option><option>Warm and personal</option><option>Witty and playful</option><option>Expert and thoughtful</option></select></div>
+    <div class="field full"><label for="phrases">Words or phrases you use (optional)</label><textarea id="phrases" placeholder="Phrases that feel like you. Words to avoid. Your usual way of speaking."></textarea></div>
+   </div><div class="formactions"><button class="btn primary" id="saveprofile">Save profile</button><span class="hint">Your drafts are stored in this browser.</span></div></div></div>
+  </section>
+ </div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let drafts=read('cf_drafts',[]), profile=read('cf_profile',{});
+let currentDraft='';
+const labels={home:'Overview',create:'Create content',planner:'Content planner',library:'Library',profile:'Brand voice'};
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('#page-'+p).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#crumb').textContent=labels[p];if(p==='library')renderLibrary();if(p==='home')renderHome();if(p==='profile')loadProfile();if(p==='planner')renderPlan()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function preset(v){$('#format').value=v;showPage('create')}
+function makeText(topic,format,platform,audience,tone,notes){
+ const ru=language==='ru';const who=audience||(ru?'людей, которым интересна эта тема':'people interested in this topic');
+ const context=notes?'\n\nЛичный контекст: '+notes:'';
+ const style=tone==='Direct and practical'?'коротко, конкретно и без лишних обещаний':tone==='Warm and personal'?'по-человечески, с личным наблюдением':tone==='Witty and playful'?'легко, с уместной самоиронией':tone==='Expert and thoughtful'?'спокойно, аргументированно и с нюансами':'естественно, будто объясняешь знакомому';
+ if(format==='Hooks and angles')return `${ru?'ВОЗМОЖНЫЕ ЗАХОДЫ':'POSSIBLE ANGLES'}\n\n1. «Мне понадобилось время, чтобы понять одну вещь про ${topic.toLowerCase()}»\n2. «Если ты только начинаешь разбираться в этой теме — начни вот с чего»\n3. «Популярный совет про эту тему, который работает не для всех»\n4. «Три наблюдения, которые могут изменить твой подход»\n5. «Что я бы сделал иначе, если бы начинал заново»\n\nВыбери тот заход, который действительно совпадает с твоим опытом.`;
+ if(format==='Social caption')return ru?`Иногда самое полезное — не искать идеальный момент, а начать с того, что уже знаешь.\n\n${topic}\n\nНе обязательно делать всё сразу. Выбери один небольшой шаг, проверь его на практике и посмотри, что изменится.\n\nА как ты подходишь к этому? Поделись опытом в комментариях.${context}`:`Sometimes the most useful thing is to stop waiting for the perfect moment and start with what you already know.\n\n${topic}\n\nYou don't have to do everything at once. Choose one small step, try it in practice and see what changes.\n\nHow do you approach this? Share your experience in the comments.${context}`;
+ if(format==='7-day content plan')return `${ru?'ТВОЯ НЕДЕЛЯ КОНТЕНТА':'YOUR WEEKLY CONTENT PLAN'}\n\nПОНЕДЕЛЬНИК — Обучение\nОбъясни одну базовую вещь про тему «${topic}».\n\nВТОРНИК — Личный опыт\nРасскажи, как ты сам(а) пришёл(ла) к этой теме.\n\nСРЕДА — Ошибка\nРазбери одну частую ошибку аудитории.\n\nЧЕТВЕРГ — Практика\nДай короткий пошаговый совет.\n\nПЯТНИЦА — Мнение\nПоделись взглядом, с которым могут согласиться не все.\n\nСУББОТА — Вовлечение\nОтветь на вопрос подписчиков или задай его сам(а).\n\nВОСКРЕСЕНЬЕ — Итоги\nСобери главные выводы недели и предложи тему следующей.`;
+ if(format==='YouTube video outline')return `${ru?'ПЛАН ВИДЕО':'VIDEO OUTLINE'}\n\n1. ОТКРЫТИЕ (0:00–0:20)\nСформулируй проблему зрителя и пообещай конкретную пользу без кликбейта.\n\n2. КОНТЕКСТ (0:20–1:00)\nПочему тема «${topic}» важна для ${who}.\n\n3. ОСНОВНАЯ ЧАСТЬ\n• Первый ключевой тезис и пример.\n• Второй тезис и практическое применение.\n• Третий тезис: ограничение или частая ошибка.\n\n4. ВЫВОД\nСобери всё в один понятный принцип.\n\n5. ПРИЗЫВ\nПредложи зрителю поделиться опытом или посмотреть связанное видео.`;
+ return ru?`СЦЕНАРИЙ ДЛЯ ${platform.toUpperCase()}\n\nХУК (первые 2–3 секунды)\n«Есть одна вещь про ${topic.toLowerCase()}, которую легко упустить».\n\nОСНОВНАЯ ЧАСТЬ\n«Если ты ${who}, попробуй посмотреть на это так. Не нужно пытаться охватить всё сразу. Начни с одного конкретного действия:\n\n1. Определи, какой результат тебе нужен.\n2. Убери один лишний шаг.\n3. Проверь подход на практике и сделай выводы».\n\nФИНАЛ\n«Сохрани, чтобы вернуться к этому, и напиши, какой пункт попробуешь первым».\n\nЗАМЕТКА ПО ПОДАЧЕ\nГовори ${style}. Добавь собственный пример или короткую историю — это сделает ролик убедительнее.${context}`:`SCRIPT FOR ${platform.toUpperCase()}\n\nHOOK (first 2–3 seconds)\n“There is one thing about ${topic.toLowerCase()} that is easy to overlook.”\n\nMAIN POINT\n“If you're ${who}, try looking at it this way. You don't need to tackle everything at once. Start with one specific action:\n\n1. Decide what result you actually want.\n2. Remove one unnecessary step.\n3. Test the approach and learn from the result.”\n\nCLOSE\n“Save this for later, and tell me which step you'll try first.”\n\nDELIVERY NOTE\nKeep it ${style}. Add a real example or a short personal story to make the video more convincing.${context}`;
+}
+$('#generate').addEventListener('click',()=>{
+ const topic=$('#topic').value.trim();if(!topic){toast(tr('topicRequired'));$('#topic').focus();return}
+ currentDraft=makeText(topic,$('#format').value,$('#platform').value,$('#audience').value.trim(),$('#tone').value,$('#notes').value.trim());
+ $('#outputtext').textContent=currentDraft;$('#output').classList.remove('hidden');$('#output').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentDraft);toast(language==='ru'?'Текст скопирован.':'Draft copied.')}catch{toast(language==='ru'?'Выдели и скопируй текст вручную.':'Select and copy the text manually.')}});
+$('#save').addEventListener('click',()=>{if(!currentDraft)return;drafts.unshift({id:Date.now(),topic:$('#topic').value.trim(),format:$('#format').value,platform:$('#platform').value,text:currentDraft,date:new Date().toISOString()});localStorage.setItem('cf_drafts',JSON.stringify(drafts));toast(tr('savedToast'));renderHome()});
+function renderHome(){$('#stat-created').textContent=drafts.length;$('#stat-week').textContent=drafts.filter(d=>Date.now()-new Date(d.date).getTime()<7*864e5).length;$('#stat-profile').textContent=profile.niche?(language==='ru'?'Готово':'Ready'):(language==='ru'?'Не задан':'Not set');const recent=$('#recent');recent.innerHTML=drafts.length?drafts.slice(0,4).map(d=>`<div class="activityrow"><div><strong>${esc(d.topic)}</strong><small>${esc(d.format)} · ${new Date(d.date).toLocaleDateString()}</small></div><span class="pill">${language==='ru'?'СОХРАНЕНО':'SAVED'}</span></div>`).join(''):`<div class="empty">${language==='ru'?'Сохранённые черновики появятся здесь.':'Your saved drafts will appear here.'}</div>`}
+function renderLibrary(){$('#library-count').textContent=drafts.length+(language==='ru'?' МАТЕРИАЛОВ':' ITEMS');$('#library').innerHTML=drafts.length?drafts.map(d=>`<div class="listitem"><div><div class="listtitle">${esc(d.topic)}</div><div class="listmeta">${esc(d.format)} · ${esc(d.platform)} · ${new Date(d.date).toLocaleDateString()}</div></div><div style="display:flex;gap:7px"><button class="btn small" onclick="copyDraft(${d.id})">${language==="ru"?"Копировать":"Copy"}</button><button class="btn small" onclick="deleteDraft(${d.id})">${language==="ru"?"Удалить":"Delete"}</button></div></div>`).join(''):`<div class="empty">${language==='ru'?'Здесь пока пусто. Создай первый черновик.':'Nothing here yet. Create your first draft.'}</div>`}
+function copyDraft(id){const d=drafts.find(x=>x.id===id);if(d)navigator.clipboard?.writeText(d.text).then(()=>toast(language==='ru'?'Текст скопирован.':'Draft copied.')).catch(()=>toast(language==='ru'?'Не удалось скопировать.':'Copy unavailable.'))}
+function deleteDraft(id){drafts=drafts.filter(x=>x.id!==id);localStorage.setItem('cf_drafts',JSON.stringify(drafts));renderLibrary();renderHome();toast(language==='ru'?'Черновик удалён.':'Draft deleted.')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const planItems=[['MON','Teach one useful thing','Educational'],['TUE','Share a personal lesson','Personal'],['WED','Challenge a common myth','Opinion'],['THU','Give a practical walkthrough','How-to'],['FRI','Answer a real audience question','Community'],['SAT','Show the process behind the work','Behind the scenes'],['SUN','Reflect and recap the week','Reflection']];
+const planRu=[['ПН','Расскажи одну полезную вещь','Обучение'],['ВТ','Поделись личным опытом','Личный опыт'],['СР','Развей распространённый миф','Мнение'],['ЧТ','Покажи практический процесс','Инструкция'],['ПТ','Ответь на вопрос аудитории','Общение'],['СБ','Покажи процесс своей работы','За кулисами'],['ВС','Подведи итоги недели','Итоги']];
+function renderPlan(){if(!$('#plan').children.length)makePlan(false)}
+function makePlan(notify=true){const items=language==='ru'?planRu:planItems;$('#plan').innerHTML=items.map(p=>`<div class="day"><div class="dayname">${p[0]}</div><div class="daytopic">${p[1]}</div><div class="daytype">${p[2]}</div><span class="tag">${language==='ru'?'Предложено':'Suggested'}</span></div>`).join('');if(notify)toast(language==='ru'?'Новый план на неделю готов.':'A fresh weekly outline is ready.')}
+function loadProfile(){['creatorname','niche','bio','voice','phrases'].forEach(k=>{if(profile[k]!==undefined)$('#'+k).value=profile[k]})}
+$('#saveprofile').addEventListener('click',()=>{['creatorname','niche','bio','voice','phrases'].forEach(k=>profile[k]=$('#'+k).value);localStorage.setItem('cf_profile',JSON.stringify(profile));renderHome();toast(language==='ru'?'Профиль автора сохранён.':'Brand profile saved.')});
+
+const translations = {
+ en: {
+  workspaceReady:"Workspace ready", darkMode:"Dark", lightMode:"Light", freePlan:"Free plan",
+  home:"Overview", create:"Create content", planner:"Content planner", library:"Library", profile:"Brand voice",
+  workspace:"Workspace", personal:"PERSONAL WORKSPACE", creatorWorkspace:"Creator workspace",
+  eyebrowHome:"YOUR CONTENT WORKSPACE", homeTitle:"Make good content.<br>Keep your own voice.",
+  homeSub:"A focused workspace for turning rough ideas into content worth publishing.",
+  createSomething:"＋ Create something", piecesCreated:"Pieces created", savedWorkspace:"Saved in your workspace",
+  thisWeek:"This week", newDrafts:"New drafts created", brandProfile:"Brand profile", personalization:"Personalization status",
+  startFormat:"Start with a format", quickCreate:"QUICK CREATE", videoScript:"Video script", videoDesc:"Reels, TikTok and Shorts",
+  caption:"Social caption", captionDesc:"A post that sounds like you", hooks:"Hooks and angles", hooksDesc:"Strong ways into an idea",
+  weeklyPlan:"Weekly plan", weeklyDesc:"A useful rhythm for the week", recentWork:"Recent work", viewLibrary:"View library →",
+  emptyRecent:"Your saved drafts will appear here.", contentStudio:"CONTENT STUDIO", startIdea:"Start with an idea.",
+  createSub:"Give the idea some context. The more specific the brief, the more useful the draft.",
+  newBrief:"New content brief", draft:"DRAFT", topicLabel:"What do you want to talk about?",
+  topicPlaceholder:"e.g. Three things I wish I knew before starting freelance photography...",
+  format:"Format", platform:"Platform", audience:"Who is it for?", audiencePlaceholder:"e.g. beginner creators, 18–30",
+  tone:"Tone of voice", notes:"Extra context", optional:"(optional)", notesPlaceholder:"Your point of view, personal experience, call to action...",
+  natural:"Natural and conversational", direct:"Direct and practical", warm:"Warm and personal", witty:"Witty and playful", expert:"Expert and thoughtful",
+  generate:"Generate draft", demo:"Template-based generation", yourDraft:"Your draft", copy:"Copy", saveDraft:"Save draft",
+  publish:"PUBLISH WITH INTENTION", weekTitle:"A week with a point of view.",
+  weekSub:"A simple rhythm to help you show up consistently without posting for the sake of it.",
+  buildWeek:"Build a new week", weeklyOutline:"Your weekly outline", sevenDays:"7 DAYS",
+  yourWork:"YOUR WORK", libraryTitle:"Draft library.", librarySub:"A home for ideas worth keeping.", newDraft:"＋ New draft",
+  savedDrafts:"Saved drafts", items:"ITEMS", emptyLibrary:"Nothing here yet. Create your first draft.",
+  soundLikeYou:"MAKE IT SOUND LIKE YOU", voiceTitle:"Your brand voice.",
+  voiceSub:"A few details help shape drafts around your perspective, audience and style.",
+  creatorProfile:"Creator profile", creatorName:"Creator / brand name", creatorPlaceholder:"Your name or handle",
+  niche:"Your niche", nichePlaceholder:"e.g. fitness, design, personal finance", helps:"What do you help people with?",
+  helpsPlaceholder:"The value you bring to your audience", sounds:"How should your content sound?",
+  phrases:"Words or phrases you use", phrasesPlaceholder:"Phrases that feel like you. Words to avoid. Your usual way of speaking.",
+  saveProfile:"Save profile", browserStorage:"Your drafts are stored in this browser.",
+  saved:"SAVED", ready:"Ready", notSet:"Not set", copyDone:"Draft copied.", savedToast:"Draft saved to your library.",
+  profileSaved:"Brand profile saved.", deleted:"Draft deleted.", copied:"Draft copied.", copyUnavailable:"Copy unavailable.",
+  addTopic:"Add a topic or idea first.", suggested:"Suggested", teach:"Teach one useful thing", personalLesson:"Share a personal lesson",
+  myth:"Challenge a common myth", walkthrough:"Give a practical walkthrough", question:"Answer an audience question",
+  behind:"Show the process behind the work", reflect:"Reflect and recap the week",
+  educational:"Educational", personalType:"Personal", opinion:"Opinion", howto:"How-to", community:"Community",
+  behindType:"Behind the scenes", reflection:"Reflection", mon:"MON", tue:"TUE", wed:"WED", thu:"THU", fri:"FRI", sat:"SAT", sun:"SUN",
+  topicRequired:"Add a topic or idea first.", planReady:"A fresh weekly outline is ready."
+ },
+ ru: {
+  workspaceReady:"Рабочее пространство готово", darkMode:"Тёмная", lightMode:"Светлая", freePlan:"Бесплатный тариф",
+  home:"Обзор", create:"Создать контент", planner:"Контент-план", library:"Библиотека", profile:"Стиль автора",
+  workspace:"Рабочее пространство", personal:"ЛИЧНОЕ ПРОСТРАНСТВО", creatorWorkspace:"Пространство автора",
+  eyebrowHome:"ТВОЁ КОНТЕНТ-ПРОСТРАНСТВО", homeTitle:"Создавай хороший контент.<br>Оставайся собой.",
+  homeSub:"Рабочее пространство, где идеи превращаются в контент, который хочется публиковать.",
+  createSomething:"＋ Создать контент", piecesCreated:"Создано материалов", savedWorkspace:"Сохранено в пространстве",
+  thisWeek:"За неделю", newDrafts:"Новых черновиков", brandProfile:"Профиль автора", personalization:"Персонализация",
+  startFormat:"Выбери формат", quickCreate:"БЫСТРОЕ СОЗДАНИЕ", videoScript:"Сценарий видео", videoDesc:"Reels, TikTok и Shorts",
+  caption:"Пост для соцсетей", captionDesc:"Текст в твоём стиле", hooks:"Хуки и идеи", hooksDesc:"Сильные заходы для темы",
+  weeklyPlan:"План на неделю", weeklyDesc:"Удобный ритм публикаций", recentWork:"Недавняя работа", viewLibrary:"В библиотеку →",
+  emptyRecent:"Сохранённые черновики появятся здесь.", contentStudio:"КОНТЕНТ-СТУДИЯ", startIdea:"Начни с идеи.",
+  createSub:"Добавь контекст. Чем точнее описание, тем полезнее получится черновик.",
+  newBrief:"Новый запрос", draft:"ЧЕРНОВИК", topicLabel:"О чём хочешь рассказать?",
+  topicPlaceholder:"Например: три вещи, которые я хотел бы знать до начала карьеры фотографа...",
+  format:"Формат", platform:"Платформа", audience:"Для кого контент?", audiencePlaceholder:"Например: начинающие авторы, 18–30",
+  tone:"Стиль общения", notes:"Дополнительный контекст", optional:"(необязательно)", notesPlaceholder:"Твоя точка зрения, личный опыт, призыв к действию...",
+  natural:"Естественный и разговорный", direct:"Прямой и практичный", warm:"Тёплый и личный", witty:"Лёгкий и остроумный", expert:"Экспертный и вдумчивый",
+  generate:"Создать черновик", demo:"Генерация по шаблонам", yourDraft:"Твой черновик", copy:"Копировать", saveDraft:"Сохранить",
+  publish:"ПУБЛИКУЙ ОСМЫСЛЕННО", weekTitle:"Неделя с идеей.",
+  weekSub:"Простой ритм, который помогает публиковать регулярно, а не ради галочки.",
+  buildWeek:"Составить новую неделю", weeklyOutline:"План на неделю", sevenDays:"7 ДНЕЙ",
+  yourWork:"ТВОИ МАТЕРИАЛЫ", libraryTitle:"Библиотека черновиков.", librarySub:"Место для идей, которые стоит сохранить.", newDraft:"＋ Новый черновик",
+  savedDrafts:"Сохранённые черновики", items:"МАТЕРИАЛОВ", emptyLibrary:"Здесь пока пусто. Создай первый черновик.",
+  soundLikeYou:"ТВОЙ ГОЛОС", voiceTitle:"Стиль автора.",
+  voiceSub:"Несколько деталей помогут адаптировать тексты под твою аудиторию и манеру общения.",
+  creatorProfile:"Профиль автора", creatorName:"Имя автора / бренда", creatorPlaceholder:"Имя или никнейм",
+  niche:"Твоя ниша", nichePlaceholder:"Например: фитнес, дизайн, финансы", helps:"Чем ты помогаешь аудитории?",
+  helpsPlaceholder:"Какую пользу ты даёшь подписчикам", sounds:"Как должен звучать твой контент?",
+  phrases:"Твои слова и выражения", phrasesPlaceholder:"Любимые выражения, слова, которых стоит избегать, твоя обычная манера речи.",
+  saveProfile:"Сохранить профиль", browserStorage:"Черновики сохраняются в этом браузере.",
+  saved:"СОХРАНЕНО", ready:"Готово", notSet:"Не задан", copyDone:"Текст скопирован.", savedToast:"Черновик сохранён в библиотеке.",
+  profileSaved:"Профиль автора сохранён.", deleted:"Черновик удалён.", copied:"Текст скопирован.", copyUnavailable:"Не удалось скопировать.",
+  addTopic:"Сначала добавь тему или идею.", suggested:"Предложено", teach:"Расскажи одну полезную вещь", personalLesson:"Поделись личным опытом",
+  myth:"Развей распространённый миф", walkthrough:"Покажи практический процесс", question:"Ответь на вопрос аудитории",
+  behind:"Покажи процесс своей работы", reflect:"Подведи итоги недели",
+  educational:"Обучение", personalType:"Личный опыт", opinion:"Мнение", howto:"Инструкция", community:"Общение",
+  behindType:"За кулисами", reflection:"Итоги", mon:"ПН", tue:"ВТ", wed:"СР", thu:"ЧТ", fri:"ПТ", sat:"СБ", sun:"ВС",
+  topicRequired:"Сначала добавь тему или идею.", planReady:"Новый план на неделю готов."
+ }
+};
+
+const uiRu = {
+ "Workspace":"Рабочее пространство","Overview":"Обзор","Create content":"Создать контент",
+ "Content planner":"Контент-план","Library":"Библиотека","Brand voice":"Стиль автора",
+ "PERSONAL WORKSPACE":"ЛИЧНОЕ ПРОСТРАНСТВО","Creator workspace":"Пространство автора",
+ "Workspace ready":"Рабочее пространство готово","Free plan":"Бесплатный тариф",
+ "YOUR CONTENT WORKSPACE":"ТВОЁ КОНТЕНТ-ПРОСТРАНСТВО",
+ "Make good content.":"Создавай хороший контент.","Keep your own voice.":"Оставайся собой.",
+ "A focused workspace for turning rough ideas into content worth publishing.":"Рабочее пространство, где идеи превращаются в контент, который хочется публиковать.",
+ "＋ Create something":"＋ Создать контент","Pieces created":"Создано материалов",
+ "Saved in your workspace":"Сохранено в рабочем пространстве","This week":"За неделю",
+ "New drafts created":"Новых черновиков","Brand profile":"Профиль автора",
+ "Personalization status":"Статус персонализации","Start with a format":"Выбери формат",
+ "QUICK CREATE":"БЫСТРОЕ СОЗДАНИЕ","Video script":"Сценарий видео",
+ "Reels, TikTok and Shorts":"Reels, TikTok и Shorts","Social caption":"Пост для соцсетей",
+ "A post that sounds like you":"Текст в твоём стиле","Hooks and angles":"Хуки и идеи",
+ "Strong ways into an idea":"Сильные заходы для темы","Weekly plan":"План на неделю",
+ "A useful rhythm for the week":"Удобный ритм публикаций","Recent work":"Недавняя работа",
+ "View library →":"В библиотеку →","Your saved drafts will appear here.":"Сохранённые черновики появятся здесь.",
+ "CONTENT STUDIO":"КОНТЕНТ-СТУДИЯ","Start with an idea.":"Начни с идеи.",
+ "Give the idea some context. The more specific the brief, the more useful the draft.":"Добавь контекст. Чем точнее описание, тем полезнее получится черновик.",
+ "New content brief":"Новый запрос","DRAFT":"ЧЕРНОВИК",
+ "What do you want to talk about?":"О чём хочешь рассказать?","Format":"Формат",
+ "Platform":"Платформа","Who is it for?":"Для кого контент?","Tone of voice":"Стиль общения",
+ "Extra context":"Дополнительный контекст","(optional)":"(необязательно)",
+ "Generate draft":"Создать черновик","Template-based generation":"Генерация по шаблонам",
+ "Your draft":"Твой черновик","Copy":"Копировать","Save draft":"Сохранить черновик",
+ "PUBLISH WITH INTENTION":"ПУБЛИКУЙ ОСМЫСЛЕННО","A week with a point of view.":"Неделя с идеей.",
+ "A simple rhythm to help you show up consistently without posting for the sake of it.":"Простой ритм, который помогает публиковать регулярно, а не ради галочки.",
+ "Build a new week":"Составить новую неделю","Your weekly outline":"План на неделю","7 DAYS":"7 ДНЕЙ",
+ "YOUR WORK":"ТВОИ МАТЕРИАЛЫ","Draft library.":"Библиотека черновиков.",
+ "A home for ideas worth keeping.":"Место для идей, которые стоит сохранить.",
+ "＋ New draft":"＋ Новый черновик","Saved drafts":"Сохранённые черновики","0 ITEMS":"0 МАТЕРИАЛОВ",
+ "Nothing here yet. Create your first draft.":"Здесь пока пусто. Создай первый черновик.",
+ "MAKE IT SOUND LIKE YOU":"ТВОЙ ГОЛОС","Your brand voice.":"Стиль автора.",
+ "A few details help shape drafts around your perspective, audience and style.":"Несколько деталей помогут адаптировать тексты под твою аудиторию и манеру общения.",
+ "Creator profile":"Профиль автора","PERSONALIZATION":"ПЕРСОНАЛИЗАЦИЯ",
+ "Creator / brand name":"Имя автора / бренда","Your niche":"Твоя ниша",
+ "What do you help people with?":"Чем ты помогаешь аудитории?",
+ "How should your content sound?":"Как должен звучать твой контент?",
+ "Words or phrases you use (optional)":"Твои слова и выражения (необязательно)",
+ "Save profile":"Сохранить профиль","Your drafts are stored in this browser.":"Черновики сохраняются в этом браузере.",
+ "Copy unavailable.":"Не удалось скопировать.","Draft copied.":"Текст скопирован.",
+ "Draft saved to your library.":"Черновик сохранён в библиотеке.","Brand profile saved.":"Профиль автора сохранён.",
+ "Draft deleted.":"Черновик удалён.","SAVED":"СОХРАНЕНО","Ready":"Готово","Not set":"Не задан",
+ "ITEMS":"МАТЕРИАЛОВ","Delete":"Удалить","Suggested":"Предложено",
+ "MON":"ПН","TUE":"ВТ","WED":"СР","THU":"ЧТ","FRI":"ПТ","SAT":"СБ","SUN":"ВС",
+ "Teach one useful thing":"Расскажи одну полезную вещь","Share a personal lesson":"Поделись личным опытом",
+ "Challenge a common myth":"Развей распространённый миф","Give a practical walkthrough":"Покажи практический процесс",
+ "Answer a real audience question":"Ответь на вопрос аудитории","Show the process behind the work":"Покажи процесс своей работы",
+ "Reflect and recap the week":"Подведи итоги недели","Educational":"Обучение","Personal":"Личный опыт",
+ "Opinion":"Мнение","How-to":"Инструкция","Community":"Общение","Behind the scenes":"За кулисами",
+ "Reflection":"Итоги","A fresh weekly outline is ready.":"Новый план на неделю готов."
+};
+
+let language=localStorage.getItem('cf_language')||'en';
+let darkMode=localStorage.getItem('cf_theme')==='dark';
+function applyTheme(){document.body.classList.toggle('dark',darkMode);$('#themeToggle').innerHTML=(darkMode?'☀ ':'☾ ')+`<span data-i18n="${darkMode?'lightMode':'darkMode'}">${tr(darkMode?'lightMode':'darkMode')}</span>`;localStorage.setItem('cf_theme',darkMode?'dark':'light')}
+function tr(key){return (translations[language]&&translations[language][key])||translations.en[key]||key}
+function applyLanguage(){
+ document.documentElement.lang=language;
+ document.title=language==='ru'?'CreatorFlow — рабочее пространство автора':'CreatorFlow — Creator workspace';
+ if(language==='ru'){
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{const original=n.nodeValue;const trimmed=original.trim();if(uiRu[trimmed])n.nodeValue=original.replace(trimmed,uiRu[trimmed]);});
+ }
+ document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(translations[language][key])el.innerHTML=tr(key)});
+ document.querySelectorAll('.nav button').forEach(b=>{const key=b.dataset.page;b.querySelector('.navtext').textContent=tr(key)});
+ $('#crumb').textContent=tr(document.querySelector('.nav button.active')?.dataset.page||'home');
+ $('#langToggle').textContent='EN';
+ $('#themeToggle').innerHTML=(darkMode?'☀ ':'☾ ')+`<span>${tr(darkMode?'lightMode':'darkMode')}</span>`;
+ const placeholders={topic:"Например: три вещи, которые я хотел бы знать до начала карьеры фотографа...",audience:"Например: начинающие авторы, 18–30",notes:"Твоя точка зрения, личный опыт, призыв к действию...",creatorname:"Имя или никнейм",niche:"Например: фитнес, дизайн, финансы",bio:"Какую пользу ты даёшь подписчикам",phrases:"Любимые выражения, слова, которых стоит избегать, твоя обычная манера речи."};
+ Object.entries(placeholders).forEach(([id,value])=>{if($('#'+id))$('#'+id).placeholder=value});
+ const formatOptions=['Сценарий короткого видео','Пост для соцсетей','Хуки и идеи','Контент-план на 7 дней','План видео для YouTube'];
+ const formatValues=['Short-form video script','Social caption','Hooks and angles','7-day content plan','YouTube video outline'];
+ const f=$('#format'),selected=f.value;f.innerHTML=formatValues.map((v,i)=>`<option value="${v}">${formatOptions[i]}</option>`).join('');f.value=selected;
+ const toneValues=['Natural and conversational','Direct and practical','Warm and personal','Witty and playful','Expert and thoughtful'];
+ const toneRu=['Естественный и разговорный','Прямой и практичный','Тёплый и личный','Лёгкий и остроумный','Экспертный и вдумчивый'];
+ $('#tone').innerHTML=toneValues.map((v,i)=>`<option value="${v}">${toneRu[i]}</option>`).join('');
+ $('#voice').innerHTML=$('#tone').innerHTML;
+ renderHome();renderLibrary();renderPlan();applyTheme();
+}
+$('#langToggle').addEventListener('click',()=>{language=language==='en'?'ru':'en';localStorage.setItem('cf_language',language);if(language==='en'){location.reload();return;}applyLanguage();toast('Язык изменён на русский.')});
+$('#themeToggle').addEventListener('click',()=>{darkMode=!darkMode;applyTheme();});
+
+renderHome();makePlan(false);applyLanguage();
+</script>
+</body>
+</html>
